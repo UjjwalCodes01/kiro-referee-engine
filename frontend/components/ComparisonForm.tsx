@@ -99,6 +99,42 @@ export function ComparisonForm({ onSubmit, loading }: ComparisonFormProps) {
         { id: "4", name: "Deployment Complexity", value: 5, weight: 6 },
       ],
     },
+    {
+      name: "API Gateway",
+      optionA: "REST API",
+      optionB: "GraphQL",
+      useCase: "API for mobile and web clients with different data needs",
+      constraints: [
+        { id: "1", name: "Flexibility", value: 5, weight: 8 },
+        { id: "2", name: "Learning Curve", value: 5, weight: 6 },
+        { id: "3", name: "Over-fetching Prevention", value: 5, weight: 7 },
+        { id: "4", name: "Caching", value: 5, weight: 6 },
+      ],
+    },
+    {
+      name: "Hosting",
+      optionA: "Vercel",
+      optionB: "Netlify",
+      useCase: "Deploy and host a Next.js application",
+      constraints: [
+        { id: "1", name: "Ease of Setup", value: 5, weight: 7 },
+        { id: "2", name: "Build Performance", value: 5, weight: 6 },
+        { id: "3", name: "Pricing", value: 5, weight: 7 },
+        { id: "4", name: "Serverless Functions", value: 5, weight: 6 },
+      ],
+    },
+    {
+      name: "State Management",
+      optionA: "Redux",
+      optionB: "Zustand",
+      useCase: "Manage complex application state in React app",
+      constraints: [
+        { id: "1", name: "Boilerplate Amount", value: 5, weight: 7 },
+        { id: "2", name: "DevTools Support", value: 5, weight: 6 },
+        { id: "3", name: "Bundle Size", value: 5, weight: 7 },
+        { id: "4", name: "TypeScript Support", value: 5, weight: 6 },
+      ],
+    },
   ];
 
   const applyTemplate = (template: typeof templates[0]) => {

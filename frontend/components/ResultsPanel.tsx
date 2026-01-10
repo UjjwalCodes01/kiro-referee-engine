@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
-import { AlertTriangle, CheckCircle2, Info, RefreshCw, TrendingDown, TrendingUp } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, RefreshCw, TrendingDown, TrendingUp, Share2, Check } from "lucide-react";
 
 interface ResultsPanelProps {
   results: any;
@@ -9,11 +10,44 @@ interface ResultsPanelProps {
 }
 
 export function ResultsPanel({ results, onReset }: ResultsPanelProps) {
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied">("idle");
+
   if (!results || !results.options) {
     return null;
   }
 
   const { options, recommendation, breakeven, analysis, _isMockData } = results;
+
+  const handleShare = async () => {
+    const shareData = {
+      optionA: options[0].name,
+      optionB: options[1].name,
+      winner: options[0].overallScore > options[1].overallScore ? options[0].name : options[1].name,
+      scoreA: options[0].overallScore,
+      scoreB: options[1].overallScore,
+      recommendation: recommendation
+    };
+
+    const shareText = `The Referee Comparison:\n${shareData.optionA} (${shareData.scoreA}/10) vs ${shareData.optionB} (${shareData.scoreB}/10)\n\nWinner: ${shareData.winner}\n${shareData.recommendation}\n\nAnalyze your own tech choices at: ${window.location.origin}`;
+
+    try {
+      if (navigator.share) {
+        // Use native share on mobile
+        await navigator.share({
+          title: "The Referee - Tech Comparison",
+          text: shareText,
+          url: window.location.href
+        });
+      } else {
+        // Copy to clipboard on desktop
+        await navigator.clipboard.writeText(shareText);
+        setShareStatus("copied");
+        setTimeout(() => setShareStatus("idle"), 2000);
+      }
+    } catch (error) {
+      console.error("Share failed:", error);
+    }
+  };
 
   // Prepare data for bar chart
   const barChartData = options.map((option: any) => ({
@@ -223,8 +257,24 @@ export function ResultsPanel({ results, onReset }: ResultsPanelProps) {
         </div>
       )}
 
-      {/* Reset Button */}
-      <div className="flex justify-center">
+      {/* Reset & Share Buttons */}
+      <div className="flex justify-center gap-4">
+        <button
+          onClick={handleShare}
+          className="flex items-center gap-2 rounded-lg border border-purple-500/30 bg-purple-500/10 px-6 py-3 font-medium text-purple-300 transition-colors hover:bg-purple-500/20"
+        >
+          {shareStatus === "copied" ? (
+            <>
+              <Check className="h-4 w-4" />
+              Copied!
+            </>
+          ) : (
+            <>
+              <Share2 className="h-4 w-4" />
+              Share Results
+            </>
+          )}
+        </button>
         <button
           onClick={onReset}
           className="flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"

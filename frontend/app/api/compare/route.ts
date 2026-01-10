@@ -131,6 +131,12 @@ Based on these constraints, provide a detailed comparison with weighted scoring.
       throw new Error("No AI provider configured");
     }
 
+    // Log usage for monitoring limits
+    if (completion.usage) {
+      const timestamp = new Date().toISOString();
+      console.log(`[${timestamp}] API Usage - Model: ${completion.model || 'unknown'}, Total tokens: ${completion.usage.total_tokens}, Prompt tokens: ${completion.usage.prompt_tokens}, Completion tokens: ${completion.usage.completion_tokens}`);
+    }
+
     const responseText = completion.choices[0].message.content;
     if (!responseText) {
       throw new Error("No response from OpenAI");
