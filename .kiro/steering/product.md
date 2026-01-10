@@ -145,5 +145,4 @@ A structured, AI-powered decision framework that cuts through the noise and prov
 
 ---
 
-*Last Updated: January 8, 2026*
 *Challenge: Kiro Week 6 - The Referee*

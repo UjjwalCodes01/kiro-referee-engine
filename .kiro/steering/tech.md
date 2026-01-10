@@ -299,6 +299,5 @@ refree/
 
 ---
 
-*Last Updated: January 8, 2026*
 *Stack: Next.js + Tailwind + Recharts + OpenAI GPT-4*
 *Deployment: Vercel*
