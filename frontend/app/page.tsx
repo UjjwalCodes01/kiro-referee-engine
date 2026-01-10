@@ -155,9 +155,9 @@ export default function Home() {
                 AI for Bharat 2026
               </p>
               <div className="flex gap-6">
-                <a href="https://github.com/yourusername/the-referee" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
-                <a href="https://community.aws/content/your-blog-post-url" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Blog Post</a>
-                <a href="https://github.com/yourusername/the-referee#readme" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Documentation</a>
+                <a href="https://github.com/UjjwalCodes01/kiro-referee-engine" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
+                <a href="https://builder.aws.com/content/37TpsFzQbJtUGnF12QzZ8PqMBmD/building-the-referee-how-kiro-accelerated-ai-powered-tech-comparison-tool-development-by-6-hours" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Blog Post</a>
+                <a href="https://github.com/UjjwalCodes01/kiro-referee-engine#readme" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Documentation</a>
               </div>
             </div>
           </div>

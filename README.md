@@ -19,33 +19,7 @@ Compare technology options with AI-powered weighted scoring, trade-off analysis,
 - **Beautiful UI**: Animated dotted glow background with meteor effects
 - **Demo Mode**: Works without API key using intelligent mock data
 
-## 📸 Screenshots
-
-### Homepage with Animated Background
-![Homepage](./screenshots/homepage.png)
-*Animated dotted glow background with meteor effects and comparison form*
-
-### Comparison Form with Constraint Sliders
-![Comparison Form](./screenshots/comparison-form.png)
-*Interactive sliders to set requirements and priorities for each constraint*
-
-### Results with Visual Charts
-![Results Charts](./screenshots/results-charts.png)
-*Bar chart and radar chart showing multi-dimensional comparison*
-
-### Detailed Analysis Panel
-![Analysis](./screenshots/results-analysis.png)
-*Strengths, weaknesses, trade-offs, and break-even analysis*
-
-### Demo Mode
-![Demo Mode](./screenshots/demo-mode.png)
-*Works without API key using intelligent mock data*
-
-### .kiro Folder Structure
-![Kiro Folder](./screenshots/kiro-folder.png)
-*Required challenge deliverable showing steering docs and conversation log*
-
-## 🚀 Quick Start
+##  Quick Start
 
 ### 🌐 Live Demo
 
@@ -62,7 +36,7 @@ Try it now without any setup! The app works in demo mode or with your own Groq/O
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/the-referee.git
+git clone https://github.com/UjjwalCodes01/kiro-referee-engine.git
 cd the-referee/frontend
 
 # Install dependencies
@@ -430,8 +404,8 @@ MIT License - See LICENSE file for details
 
 ## 📞 Support & Contact
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/the-referee/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/the-referee/discussions)
+- **Issues**: [GitHub Issues](https://github.com/UjjwalCodes01/kiro-referee-engine/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/UjjwalCodes01/kiro-referee-engine/discussions)
 - **Email**: your.email@example.com
 
 ---
